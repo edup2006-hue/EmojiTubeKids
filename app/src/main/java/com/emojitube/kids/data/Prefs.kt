@@ -37,6 +37,12 @@ class Prefs(context: Context) {
             sp.edit().putBoolean(KEY_COMPAT, value).apply()
         }
 
+    var guideSeen: Boolean
+        get() = sp.getBoolean(KEY_GUIDE, false)
+        set(value) {
+            sp.edit().putBoolean(KEY_GUIDE, value).apply()
+        }
+
     // ---------- Histórico ----------
 
     fun history(): List<String> {
@@ -135,6 +141,7 @@ class Prefs(context: Context) {
         const val KEY_SAFE = "safe_search"
         const val KEY_SPEAK = "speak_emoji"
         const val KEY_COMPAT = "compat_player"
+        const val KEY_GUIDE = "guide_seen"
         const val KEY_HISTORY = "history"
         const val KEY_USAGE = "usage"
         const val KEY_PIN_HASH = "pin_hash"

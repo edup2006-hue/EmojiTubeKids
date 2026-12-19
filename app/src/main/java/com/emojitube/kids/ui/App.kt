@@ -33,6 +33,7 @@ fun App(vm: AppViewModel) {
             )
             is Screen.Settings -> SettingsScreen(vm)
             is Screen.Login -> LoginScreen(vm)
+            is Screen.About -> AboutScreen(first = screen.first, onClose = { vm.pop() })
         }
         if (vm.showPinDialog) {
             PinDialog(

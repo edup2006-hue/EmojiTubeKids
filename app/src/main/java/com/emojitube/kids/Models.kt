@@ -31,4 +31,5 @@ sealed interface Screen {
     data class Player(val video: VideoItem) : Screen
     data object Settings : Screen
     data object Login : Screen
+    data class About(val first: Boolean) : Screen
 }

@@ -29,6 +29,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.Backspace
 import androidx.compose.material.icons.filled.Delete
+import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material3.CircularProgressIndicator
@@ -66,6 +67,12 @@ fun HomeScreen(vm: AppViewModel) {
         ) {
             QueryBar(vm, Modifier.weight(1f))
             Spacer(Modifier.width(4.dp))
+            // Com PIN definido, o guia fica dentro das configurações.
+            if (!vm.hasPin) {
+                IconButton(onClick = { vm.openAbout() }) {
+                    Icon(Icons.Default.Info, contentDescription = "Sobre o aplicativo", tint = AppColors.muted)
+                }
+            }
             IconButton(onClick = { vm.openSettings() }) {
                 Icon(Icons.Default.Settings, contentDescription = "Configurações", tint = AppColors.muted)
             }

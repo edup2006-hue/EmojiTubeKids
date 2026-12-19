@@ -40,3 +40,7 @@ Com chave a busca é oficial, com busca segura e só vídeos que podem ser exibi
 ## Ideias para evoluir
 Falar a busca inteira, tempo limite de uso, vídeos favoritos, lista de canais permitidos,
 modo offline com vídeos baixados, painel de estatísticas para pais.
+
+## Versão 1.1
+- Tela de boas-vindas na primeira abertura depois de instalar, com as instruções principais.
+- O mesmo conteúdo fica em **Configurações > Sobre o aplicativo**. Enquanto não houver PIN, aparece também um ícone de informação na tela inicial.

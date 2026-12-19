@@ -29,7 +29,10 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
 
     // ---------------------------------------------------------------- navegação
 
-    var stack by mutableStateOf<List<Screen>>(listOf(Screen.Home))
+    // Na primeira abertura depois de instalar, o guia aparece por cima da tela inicial.
+    var stack by mutableStateOf<List<Screen>>(
+        if (prefs.guideSeen) listOf(Screen.Home) else listOf(Screen.Home, Screen.About(first = true)),
+    )
         private set
     val screen: Screen get() = stack.last()
     val canGoBack: Boolean get() = stack.size > 1
@@ -38,7 +41,10 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         stack = stack + s
     }
 
+    fun openAbout() = push(Screen.About(first = false))
+
     fun pop() {
+        if (screen is Screen.About) prefs.guideSeen = true
         if (stack.size > 1) stack = stack.dropLast(1)
     }
 

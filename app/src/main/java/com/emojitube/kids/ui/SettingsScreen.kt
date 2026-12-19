@@ -63,6 +63,11 @@ fun SettingsScreen(vm: AppViewModel) {
             Text("Configurações (pais)", fontSize = 22.sp, fontWeight = FontWeight.Bold)
         }
 
+        Section("Sobre o aplicativo") {
+            Text("Informações principais e instruções de uso.")
+            OutlinedButton(onClick = { vm.openAbout() }) { Text("Ver instruções") }
+        }
+
         Section("PIN dos pais") {
             Text(
                 if (vm.hasPin) "PIN ativo: as configurações pedem o PIN."
@@ -144,7 +149,7 @@ fun SettingsScreen(vm: AppViewModel) {
             }) { Text("Fixar tela agora") }
         }
 
-        Text("EmojiTube Kids 1.0", fontSize = 12.sp, color = Color.Gray)
+        Text("EmojiTube Kids 1.1", fontSize = 12.sp, color = Color.Gray)
     }
 
     if (pinDialog) {
